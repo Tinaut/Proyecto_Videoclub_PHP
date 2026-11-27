@@ -1,5 +1,8 @@
 <?php
-abstract class Soporte{
+namespace Dwes\ProyectoVideoclub;
+
+
+abstract class Soporte implements Resumible {
     public string $titulo;
     protected int $numero;
     private float $precio;
@@ -25,7 +28,10 @@ abstract class Soporte{
     public function getNumero(): int {
         return $this->numero;
     }
-    public function muestraResumen(){
+    
+    
+
+    public function muestraResumen():void{
         echo "<br><strong>" . $this->titulo . "</strong>";
         echo "<br><span>".$this->precio ."€ (IVA no incluido)</span>";
     }

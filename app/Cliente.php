@@ -1,9 +1,10 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
 class Cliente {
     public string $nombre;
     private int $numero;
     private array $soportesAlquilados=[];
-    private int $numSoportesAlquilados;
+    private int $numSoportesAlquilados = 0;
     private int $maxAlquilerConcurrente;
 
     public function __construct(string $nombre = "ejemplo", int $numero = 0, int $maxAlquilerConcurrente = 3){
@@ -19,10 +20,12 @@ class Cliente {
         $this->numero = $numero;
     }
     public function getNumSoportesAlquilados(): int{
-        return $numSoportesAlquilados;
+        return $this->numSoportesAlquilados;
     }
     public function muestraResumen(){
-        echo "<br>Cliente: ".$this->nombre." ".$numSoportesAlquilados;
+        echo "<br> Cliente: " . $this->nombre;
+        echo "<br>Alquileres: ".$this->numSoportesAlquilados . " ";
+        echo "<br>";
     }
     // funciones a parte
     public function tieneAlquilado(Soporte $s): bool{
@@ -33,52 +36,53 @@ class Cliente {
         }
         return false;
     }
-    public function alquilar(Soporte $s): bool{
-        $cantidad = count($this->soportesAlquilados);
-        
-        foreach($this->soportesAlquilados as $sopor){
-            if($sopor == $s){
-                echo "<br> El cliente ya tiene alquilado el soporte ". $s->titulo;
-                return false;
-            }
+    
+    public function alquilar(Soporte $s): Cliente{
+                
+        if($this->tieneAlquilado($s)) {
+            throw new SoporteYAalquilado("<br> El cliente ya tiene alquilado el soporte ". $s->titulo);
         }
-        if($cantidad >2){
-            echo "<br> El cliente tiene 3 elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
-            return false;
+        if($this->numSoportesAlquilados>= $this->maxAlquilerConcurrente){
+            throw new Exception("Este cliente tiene ". $this->numSoportesAlquilados ." elementos alquilados. No puede alquilar mas en este videoclub hasta que no devuelva algo");            
         }
+        $this->soportesAlquilados[] = $s;
+        $this->numSoportesAlquilados++;
         echo"<br>Alquilado soporte a:" . $this->nombre;
-        array_push($this->soportesAlquilados, $s);
-        
-        return true;
-        
+        $s->muestraResumen();
+        return $this;
     }
-    public function devolver(int $numSoporte): bool{
+
+    public function devolver(int $numSoporte): Cliente{
+        
+        if($this->numSoportesAlquilados == 0){
+            throw new Exception("Este cliente no tiene alquilado ningun articulo");
+        }
+
         foreach($this->soportesAlquilados as $sopor => $x){
+            
             if($numSoporte == $x->getNumero()){
                 unset($this->soportesAlquilados[$sopor]);
-                //echo"<br> Es este soporte: " . $x->titulo;
-                return true;
+                $this->soportesAlquilados = array_values($this->soportesAlquilados);
+                $this->numSoportesAlquilados--;
+                echo"<br>Soporte devuelto";
+                return $this;
             }
         }
         
-        return false;
+        throw new Exception("No se ha encontrado el soporte en los alquileres de este cliente");
 
     }
     public function listarAlquileres(): void{
         
-        $cantidad = count($this->soportesAlquilados);
-        
-
-        if($cantidad == 0){
-            echo"Este cliente no tiene alquilado ningún elemento";
-        }else{
-            echo "<br>".$this->nombre . " tiene alquilados:". $cantidad . " ";
-            foreach ($this->soportesAlquilados as $sopor) {
-                // Aquí usas $soporte (por ejemplo, llamar a un método suyo)
-                echo $sopor->titulo . " ";
-            }
+        if($this->numSoportesAlquilados == 0){
+            echo"<br>Este cliente no tiene alquilado ningún elemento";
+            return;
         }
-        echo"<br>";
+        echo "<br>".$this->nombre . " tiene alquilados:". $this->numSoportesAlquilados;
+
+        foreach ($this->soportesAlquilados as $sopor) {
+            echo $sopor->muestraResumen();
+        }
     }
 }
 ?>

@@ -47,10 +47,3 @@ $cliente1->listarAlquileres();
 
 ?>
 
-/*
-Con el cliente 1: alquilar los soportes 1, 2 y 3; volver a alquilar el 
-soporte 1 (ya lo tiene); intentar alquilar el soporte 4 (supera el cupo);
-devolver el soporte 4 (no lo tiene); devolver el soporte 2; alquilar el 
-soporte 4, y listar sus alquileres. 4. Con el cliente 2: devolver el 
-soporte 2 (no tiene ninguno alquilado).
-*/

@@ -1,7 +1,8 @@
 <?php
-include_once "Soporte.php";
+namespace Dwes\ProyectoVideoclub;
 
-class CintaVideo extends Soporte{
+
+class CintaVideo extends Soporte {
     private int $duracion;
     
     public function __construct(string $titulo, int $numero, float $precio, int $duracion = 0){
@@ -9,9 +10,9 @@ class CintaVideo extends Soporte{
         $this->duracion = $duracion;
     }
 
-    public function muestraResumen(){
-        echo"<br>";
-        echo "Película en ".get_class($this).":";
+    public function muestraResumen():void{
+        
+        echo "<br>Película en ".get_class($this).":";
         parent::muestraResumen();
         echo "<br>Duracion: <strong>" . $this->duracion . "</strong>";
         echo"<br>";

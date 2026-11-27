@@ -1,7 +1,9 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
 include_once "Soporte.php";
+include_once "Resumible.php";
 
-class Dvd extends Soporte{
+class Dvd extends Soporte implements Resumible{
     public string $idiomas;
     private string $formatoPantalla;
 
@@ -10,9 +12,9 @@ class Dvd extends Soporte{
         $this->idiomas = $idiomas;
         $this->formatoPantalla = $formatoPantalla;
     }
-    public function muestraResumen(){
-        echo"<br>";
-        echo "Pelicula en ".get_class($this).":";
+    public function muestraResumen():void{
+        
+        echo "<br>Pelicula en ".get_class($this).":";
         parent::muestraResumen();
         echo "<br>Idiomas: <strong>" . $this->idiomas . "</strong>";
         echo "<br>Formato de Pantalla: <strong>" . $this->formatoPantalla . "</strong>";
