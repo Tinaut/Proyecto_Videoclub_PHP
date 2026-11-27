@@ -1,5 +1,6 @@
 <?php
 namespace Dwes\ProyectoVideoclub\Util;
 
-class SoporteYaAlquiladoException extends VideoclubException {
+class SoporteYaAlquiladoException extends VideoclubException{
+    
 }

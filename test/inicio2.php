@@ -1,9 +1,12 @@
 <?php
-include_once "/opt/lampp/htdocs/videoclub/app/Cliente.php";
-include_once "/opt/lampp/htdocs/videoclub/app/Soporte.php";
-include_once "/opt/lampp/htdocs/videoclub/app/CintaVideo.php";
-include_once "/opt/lampp/htdocs/videoclub/app/Dvd.php";
-include_once "/opt/lampp/htdocs/videoclub/app/Juego.php";
+// include_once "/opt/lampp/htdocs/videoclub/app/Cliente.php";
+// include_once "/opt/lampp/htdocs/videoclub/app/Soporte.php";
+// include_once "/opt/lampp/htdocs/videoclub/app/CintaVideo.php";
+// include_once "/opt/lampp/htdocs/videoclub/app/Dvd.php";
+// include_once "/opt/lampp/htdocs/videoclub/app/Juego.php";
+include_once __DIR__ . "/../autoload.php"; // No incluimos nada más
+
+use Dwes\ProyectoVideoclub\Videoclub;
 
 $cliente1 = new Cliente("Bruce Wayne", 23,3);
 $cliente2 = new Cliente("Clark Kent", 33,3);

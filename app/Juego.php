@@ -3,7 +3,7 @@ namespace Dwes\ProyectoVideoclub;
 // include_once "Soporte.php";
 // include_once "Resumible.php";
 
-class Juego extends Soporte {
+class Juego extends Soporte{
     public string $consola;
     private int $minNumJugadores;
     private int $maxNumJugadores;
@@ -17,7 +17,7 @@ class Juego extends Soporte {
 
     public function muestraResumen():void{
         
-        echo "<br>".get_class($this)." para: ". $this->consola;
+        echo "<br>Juego para: ". $this->consola;
         parent::muestraResumen();
         echo "<br>Consola: <strong>" . $this->consola . "</strong>";
         self::muestraJugadoresPosibles();
@@ -29,10 +29,13 @@ class Juego extends Soporte {
         
         if($this->minNumJugadores == $this->maxNumJugadores && $this->minNumJugadores == 1){
             echo "<br>Para un Jugador";
+
         }elseif ($this->minNumJugadores == $this->maxNumJugadores && $this->minNumJugadores !== 1) {
             echo "<br>Para ".$this->minNumJugadores." Jugador";
+
         }else{
-            echo "<br>De <strong>" . $this->minNumJugadores . "</strong> a <strong>" . $this->maxNumJugadores . "</strong> Jugadores";    
+            echo "<br>De <strong>" . $this->minNumJugadores . "</strong> a <strong>" . $this->maxNumJugadores . "</strong> Jugadores";
+
         }
     }
 }

@@ -2,7 +2,7 @@
 namespace Dwes\ProyectoVideoclub;
 
 
-class CintaVideo extends Soporte {
+class CintaVideo extends Soporte{
     private int $duracion;
     
     public function __construct(string $titulo, int $numero, float $precio, int $duracion = 0){
@@ -12,10 +12,11 @@ class CintaVideo extends Soporte {
 
     public function muestraResumen():void{
         
-        echo "<br>Película en ".get_class($this).":";
+        echo "<br>Cinta de Video:";
         parent::muestraResumen();
         echo "<br>Duracion: <strong>" . $this->duracion . "</strong>";
         echo"<br>";
+
     }
         
     

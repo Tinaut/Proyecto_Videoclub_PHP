@@ -1,5 +1,7 @@
 <?php
 namespace Dwes\ProyectoVideoclub\Util;
 
-class CupoSuperadoException extends VideoclubException {
+class CupoSuperadoException extends \Exception{
+    
 }
+?>

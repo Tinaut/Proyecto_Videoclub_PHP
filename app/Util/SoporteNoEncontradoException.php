@@ -1,5 +1,7 @@
 <?php
 namespace Dwes\ProyectoVideoclub\Util;
 
-class SoporteNoEncontradoException extends VideoclubException {
+class SoporteNoEncontradoException extends \Exception{
+    
 }
+?>
