@@ -1,0 +1,14 @@
+{
+  "name": "tinaut/proyecto-videoclub-php",
+  "description": "Sistema de videoclub en PHP 8 orientado a objetos",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Dwes\\ProyectoVideoclub\\": "app/"
+    }
+  }
+}
