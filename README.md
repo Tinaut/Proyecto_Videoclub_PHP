@@ -1,5 +1,7 @@
 # Proyecto Videoclub (PHP)
 
+> Proyecto personal de clase (Desarrollo Web en Entorno Servidor - DAW).
+
 Pequeño backend en PHP que simula un videoclub: gestiona un catálogo de productos (cintas de vídeo, DVD y videojuegos), una lista de socios y los alquileres y devoluciones, controlando que cada socio no supere su cupo de alquileres.
 
 Es un proyecto formativo de la asignatura **Desarrollo Web en Entorno Servidor (2º DAW)**. No tiene base de datos ni ficheros: todos los datos viven en arrays en memoria mientras se ejecuta cada script.
